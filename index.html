@@ -21,17 +21,16 @@ header button{font-weight:700;min-height:44px;margin:-12px 0;display:block}heade
 svg{display:block}
 /* choix */
 .choix{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:14px}
-.slab{flex:1;position:relative;color:#fff;min-height:200px;display:block;width:100%}
-.slab .big{position:absolute;left:18px;right:18px;bottom:15px;font-size:min(31vw,142px);line-height:.8;padding-top:.02em}
-.slab small{position:absolute;left:21px;top:20px;font-size:17px;font-weight:700;line-height:1.25}
-.slab{border-radius:34px}.r{background:var(--sr)}
-.b{border:clamp(20px,7.5vw,34px) solid var(--sr);color:var(--rouge)}.b .big{left:6px;right:0;bottom:8px;font-size:min(30vw,138px)}.b small{left:10px;top:8px}
+.slab{flex:1;min-height:190px;width:100%;display:flex;flex-direction:column;background:var(--sr);color:#fff;border-radius:30px;padding:19px 22px 18px;gap:14px}
+.slab small{font-size:17px;font-weight:700;line-height:1.1}
+.slab .motif{flex:1;min-height:0;width:100%}
+.slab .big{font-size:min(20vw,92px);line-height:.8;padding-top:.04em}
 .aide{color:var(--t2);text-align:center;padding:2px 0 0;font-size:14px}
 .retour{font-weight:700;color:var(--t2);display:block;width:100%;text-align:center;min-height:36px;margin-bottom:-8px}
 /* liste */
 .titre{display:flex;align-items:center;justify-content:space-between;margin:20px 0 5px}
 .titre .big{font-size:22px;line-height:.8;display:flex;align-items:center;gap:8px}
-.titre .big i{width:24px;height:15px;background:currentColor;border-radius:3.5px}.vide .titre .big i{background:none;border:4px solid}
+.titre .motif{width:30px;height:16.5px;flex:none}.evite small .motif{display:inline-block;width:20px;height:11px;margin-right:5px;vertical-align:-1px}
 .moi{color:var(--rouge)}
 .cols{display:flex;justify-content:space-between;gap:12px;flex:1}
 .mots{flex:1;min-width:0}
@@ -85,23 +84,25 @@ function tirage(partie){
 }
 const X='<svg width="34" height="34" viewBox="-5.2 -5.2 10.4 10.4" aria-hidden="true"><path fill="currentColor" d="M-5.000 -3.091L-3.091 -5.000L0.000 -1.909L3.091 -5.000L5.000 -3.091L1.909 0.000L5.000 3.091L3.091 5.000L0.000 1.909L-3.091 5.000L-5.000 3.091L-1.909 0.000Z"/></svg>';
 const tete=T=>`<header><button data-saut>Paquet ${N}, <u>partie ${S.partie}</u></button><span class="sig">Signe<b>${T.signe}</b></span></header>`;
-const nom={plein:'Pleins',vide:'Vides'};
+const motif={plein:'<svg class="motif" viewBox="0 0 84 46" aria-hidden="true"><path fill="currentColor" d="'+[0,16.7,33.4].map(y=>`M6.3 ${y}h71.4a6.3 6.3 0 0 1 0 12.6H6.3a6.3 6.3 0 0 1 0-12.6z`).join('')+'"/></svg>',
+  vide:'<svg class="motif" viewBox="0 0 84 46" aria-hidden="true"><path fill="currentColor" d="'+[0,1,2].flatMap(j=>[0,1,2,3,4].map(i=>`M${i*17.5} ${7+j*16}a7 7 0 0 1 14 0a7 7 0 0 1-14 0z`)).join('')+'"/></svg>'};
+const nom={plein:'Équipe 1',vide:'Équipe 2'};
 const li=m=>`<li><button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button></li>`;
 function dessine(){
   const T=tirage(S.partie);
   if(!S.eq){
     const t=e=>T.un==e?'9 mots, tu commences':'8 mots';
     app.className='';app.innerHTML=tete(T)+`<div class="choix">
-      <button class="slab r" data-eq="plein"><small>${t('plein')}</small><span class="big">Pleins</span></button>
-      <button class="slab b" data-eq="vide"><small>${t('vide')}</small><span class="big">Vides</span></button>
+      <button class="slab r" data-eq="plein"><small>${t('plein')}</small>${motif.plein}<span class="big">Équipe 1</span></button>
+      <button class="slab b" data-eq="vide"><small>${t('vide')}</small>${motif.vide}<span class="big">Équipe 2</span></button>
       <p class="aide">Même signe que l’autre chef? Vas-y.<br>Ça marche sans réseau une fois la page ouverte.</p>
       ${avant&&avant.partie!=S.partie?`<button class="retour" data-recule>Revenir à la partie ${avant.partie}</button>`:''}</div>`;
   }else{
     const moi=S.eq,eux=moi=='plein'?'vide':'plein',reste=T[moi].filter(m=>!S.ok.includes(m)).length;
     app.className=moi;app.innerHTML=tete(T)+`
-      <div class="titre"><span class="big moi"><i></i>${nom[moi]}, ${reste?'il en reste '+reste:'c’est gagné'}</span><h3>À éviter</h3></div>
+      <div class="titre"><span class="big moi">${motif[moi]}${nom[moi]}, ${reste?'il en reste '+reste:'c’est gagné'}</span><h3>À éviter</h3></div>
       <div class="cols"><div class="mots moi">${T[moi].map(m=>`<button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button>`).join('')}</div>
-      <div class="evite"><ul class="eux"><small>${nom[eux]}</small>${T[eux].map(li).join('')}</ul>
+      <div class="evite"><ul class="eux"><small>${motif[eux]}${nom[eux]}</small>${T[eux].map(li).join('')}</ul>
       <ul class="neutre gr"><small>Neutres</small>${T.neutre.map(li).join('')}</ul></div></div>
       <div class="trop"><div><small>Le mot de trop</small><div class="big">${T.trop}</div></div>${X}</div>
       <nav><button data-eqq>Changer d’équipe</button><button data-neuf>Nouvelle partie</button></nav>`;
@@ -125,7 +126,7 @@ app.addEventListener('click',e=>{
     const on=i<0;b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on);
     const n=tirage(S.partie)[S.eq].filter(m=>!S.ok.includes(m)).length;app.querySelector('.titre .big').lastChild.textContent=nom[S.eq]+', '+(n?'il en reste '+n:'c’est gagné')}
   else if('recule' in d){S=avant;avant=null;garde();dessine()}
-  else if('eqq' in d)demande('Changer d’équipe?','Tu reviens au choix Pleins ou Vides. Tes mots barrés restent barrés.','Changer d’équipe','Annuler',()=>{S.eq=null});
+  else if('eqq' in d)demande('Changer d’équipe?','Tu reviens au choix Équipe 1 ou Équipe 2. Tes mots barrés restent barrés.','Changer d’équipe','Annuler',()=>{S.eq=null});
   else if('neuf' in d)demande('Partie '+(S.partie+1)+'?','Tout le monde change de mots. L’autre chef doit le faire aussi sur son cell.','Commencer la partie '+(S.partie+1),'Annuler',()=>va(S.partie+1));
   else if('saut' in d)saute();
 });
