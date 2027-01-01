@@ -1,5 +1,5 @@
 /* garde la page dans le téléphone pour jouer sans réseau */
-const C='mots-couverts-ee7d7ff61d', F=['./','icone.svg','icone.png'];
+const C='mots-couverts-6faaed65ec', F=['./','icone.svg','icone.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mots-couverts-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
