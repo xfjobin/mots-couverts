@@ -37,15 +37,15 @@ svg{display:block}
 .cols{display:flex;justify-content:space-between;gap:12px;flex:1}
 .mots{flex:1;min-width:0}
 .mots{display:flex;flex-direction:column}
-.mots button{flex:1;display:flex;align-items:center;width:100%;min-height:45px;max-height:62px;font-size:max(36px,min(12.5vw,6.1vh,57px));white-space:nowrap}
+.mots button{flex:1;display:flex;align-items:center;width:100%;min-height:32px;max-height:62px;font-size:max(27px,min(12.5vw,6.1vh,57px));white-space:nowrap}
 .mots span{position:relative;display:inline-block;line-height:.82}
 .mots span:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;margin-top:-2px;background:var(--t2);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}
 .mots .ok{color:var(--t2);opacity:.62}.mots .ok span:after{transform:none}
 .evite{text-align:right;flex:none}
 .titre h3{font:700 15px/1 Archivo;color:var(--t2)}
 .evite{padding-top:9px}
-.evite .big{font-size:max(20px,min(23px,3.1vh));line-height:max(22.5px,min(29px,3.45vh))}
-.evite button{display:block;margin-left:auto}.evite span{position:relative;display:inline-block;line-height:.9}.evite span:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2.5px;margin-top:-1px;background:var(--t2);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}.evite .ok{color:var(--t2);opacity:.62}.evite .ok span:after{transform:none}
+.evite .big{font-size:max(16px,min(23px,3.1vh));line-height:max(18.5px,min(29px,3.45vh))}
+.evite button{display:block;width:100%;text-align:right}.evite span{position:relative;display:inline-block;line-height:.9}.evite span:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2.5px;margin-top:-1px;background:var(--t2);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}.evite .ok{color:var(--t2);opacity:.62}.evite .ok span:after{transform:none}
 .evite ul{list-style:none;padding:0;margin:0}
 .evite .gr{margin-top:15px}.neutre .big{color:var(--t2)}
 .trop{background:var(--bar);color:var(--bart);margin:12px -16px 0;padding:12px 16px 14px;display:flex;justify-content:space-between;align-items:center}
@@ -53,7 +53,8 @@ svg{display:block}
 .trop small{display:block;font-weight:700;font-size:14px;line-height:1;color:var(--bar2);margin-bottom:8px}
 .trop .big{font-size:clamp(40px,12.3vw,52px);line-height:.82}
 nav{display:flex;justify-content:space-between;padding-top:6px}
-nav button{font-weight:700;min-height:44px}
+nav button{font-weight:700;min-height:44px;flex:1}nav button:last-child{text-align:right}
+@media(max-height:600px){.titre{margin-top:12px}.trop{margin-top:8px;padding-top:8px;padding-bottom:10px}.trop small{margin-bottom:5px}.evite .gr{margin-top:10px}}
 /* feuille */
 dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:100%;max-width:460px;margin:auto auto 0;border-radius:22px 22px 0 0;padding:26px 18px calc(env(safe-area-inset-bottom) + 18px)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -124,7 +125,7 @@ app.addEventListener('click',e=>{
     const on=i<0;b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on);
     const n=tirage(S.partie)[S.eq].filter(m=>!S.ok.includes(m)).length;app.querySelector('.titre .big').lastChild.textContent=nom[S.eq]+', '+(n?'il en reste '+n:'c’est gagné')}
   else if('recule' in d){S=avant;avant=null;garde();dessine()}
-  else if('eqq' in d)demande('Changer d’équipe?','Tu vas voir les mots de l’autre équipe.','Changer d’équipe','Annuler',()=>{S.eq=null});
+  else if('eqq' in d)demande('Changer d’équipe?','Tu reviens au choix Rouge ou Bleu. Tes mots barrés restent barrés.','Changer d’équipe','Annuler',()=>{S.eq=null});
   else if('neuf' in d)demande('Partie '+(S.partie+1)+'?','Tout le monde change de mots. L’autre chef doit le faire aussi sur son cell.','Commencer la partie '+(S.partie+1),'Annuler',()=>va(S.partie+1));
   else if('saut' in d)saute();
 });
