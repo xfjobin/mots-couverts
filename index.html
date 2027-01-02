@@ -21,16 +21,18 @@ header button{font-weight:700;min-height:44px;margin:-12px 0;display:block}heade
 svg{display:block}
 /* choix */
 .choix{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:14px}
-.slab{flex:1;min-height:190px;width:100%;display:flex;flex-direction:column;background:var(--sr);color:#fff;border-radius:30px;padding:19px 22px 18px;gap:14px}
+.slab{flex:1;min-height:120px;width:100%;display:flex;flex-direction:column;background:var(--sr);color:#fff;border-radius:30px;padding:19px 22px 18px;gap:14px}
 .slab small{font-size:17px;font-weight:700;line-height:1.1}
-.slab .motif{flex:1;min-height:0;width:100%}
+.slab .motif{flex:1 1 0;height:0;min-height:38px;width:100%}
 .slab .big{font-size:min(20vw,92px);line-height:.8;padding-top:.04em}
-.aide{color:var(--t2);text-align:center;padding:2px 0 0;font-size:14px}
+.aide{color:var(--t2);text-align:center;font-size:15px;min-height:40px;margin:-4px 0 -8px;width:100%}.aide u{font-weight:700;color:var(--tx);text-underline-offset:3px}
 .retour{font-weight:700;color:var(--t2);display:block;width:100%;text-align:center;min-height:36px;margin-bottom:-8px}
+.mele{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;border-radius:18px;background:var(--tx);color:var(--bg);font-size:27px;letter-spacing:.015em}
+.mele svg,nav .ico{width:26px;height:22px;flex:none}nav .ico{display:inline-block;width:19px;height:16px;margin-right:6px;vertical-align:-3px}
 /* liste */
-.titre{display:flex;align-items:center;justify-content:space-between;margin:20px 0 5px}
-.titre .big{font-size:22px;line-height:.8;display:flex;align-items:center;gap:8px}
-.titre .mini{width:30px;height:16.5px;flex:none}.evite small .mini{display:inline-block;width:20px;height:11px;margin-right:5px;vertical-align:-1px}
+.titre{display:flex;align-items:center;gap:11px;margin:15px 0 7px;background:var(--sr);color:#fff;border-radius:13px;padding:9px 14px}
+.titre .big{font-size:29px;line-height:.86;flex:1}.titre b{font-weight:700;font-size:16px;line-height:1}
+.mini{width:42px;height:23px;flex:none}.evite small .mini{display:inline-block;width:20px;height:11px;margin-right:5px;vertical-align:-1px}
 .moi{color:var(--rouge)}
 .cols{display:flex;justify-content:space-between;gap:12px;flex:1}
 .mots{flex:1;min-width:0}
@@ -40,7 +42,6 @@ svg{display:block}
 .mots span:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;margin-top:-2px;background:var(--t2);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}
 .mots .ok{color:var(--t2);opacity:.62}.mots .ok span:after{transform:none}
 .evite{text-align:right;flex:none}
-.titre h3{font:700 15px/1 Archivo;color:var(--t2)}
 .evite{padding-top:9px}
 .evite .big{font-size:max(16px,min(23px,3.1vh));line-height:max(18.5px,min(29px,3.45vh))}
 .evite button{display:block;width:100%;text-align:right}.evite span{position:relative;display:inline-block;line-height:.9}.evite span:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2.5px;margin-top:-1px;background:var(--t2);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}.evite .ok{color:var(--t2);opacity:.62}.evite .ok span:after{transform:none}
@@ -50,27 +51,32 @@ svg{display:block}
 @media(max-width:350px){.trop{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}}
 .trop small{display:block;font-weight:700;font-size:14px;line-height:1;color:var(--bar2);margin-bottom:8px}
 .trop .big{font-size:clamp(40px,12.3vw,52px);line-height:.82}
-nav{display:flex;justify-content:space-between;padding-top:6px}
-nav button{font-weight:700;min-height:44px;flex:1}nav button:last-child{text-align:right}
-@media(max-height:600px){.evite{padding-top:4px}.evite small{padding-bottom:1px}.titre{margin-top:12px}.trop{margin-top:8px;padding-top:8px;padding-bottom:10px}.trop small{margin-bottom:5px}.evite .gr{margin-top:10px}}
+nav{display:flex;align-items:center;gap:18px;padding-top:12px}
+nav button{font-weight:700;min-height:54px;flex:none}nav .flip{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--sr);color:#fff;border-radius:16px}nav .flip .big{display:block;font-size:25px;line-height:.88}nav .flip small{display:block;font-size:12px;line-height:1;margin-bottom:3px}nav .flip:active{opacity:.8}
+.choix .retour{min-height:30px;margin:-6px 0 -4px}@media(max-height:600px){main{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.choix{gap:9px;padding-top:10px}.slab{padding:14px 20px 13px;gap:9px;border-radius:24px}.slab .big{font-size:58px}.mele{min-height:50px;font-size:24px}.evite{padding-top:4px}.evite small{padding-bottom:1px}.titre{margin:9px 0 3px;padding:6px 12px}.titre .big{font-size:24px}.titre .mini{width:33px;height:18px}.trop{margin-top:6px;padding-top:7px;padding-bottom:8px}.trop .big{font-size:34px}nav{padding-top:8px}nav button{min-height:44px}nav .flip .big{font-size:21px}nav .flip small{margin-bottom:2px}.mots button{min-height:28px}.trop small{margin-bottom:5px}.evite .gr{margin-top:10px}}
 /* feuille */
 dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:100%;max-width:460px;margin:auto auto 0;border-radius:22px 22px 0 0;padding:26px 18px calc(env(safe-area-inset-bottom) + 18px)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h2{font-size:38px;line-height:.95;margin-bottom:10px}dialog p{font-size:17px;margin-bottom:20px}
 dialog button{display:block;width:100%;text-align:center;min-height:54px;font-weight:700;font-size:17px;border-radius:12px}
-dialog .pas{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;text-align:center}dialog .pas[hidden]{display:none}dialog .pas button{width:60px;min-height:60px;font-size:30px;background:var(--line)}dialog .pas b{display:block;font-size:64px;line-height:.9}dialog .pas em{font-style:normal;color:var(--t2);font-weight:700}dialog .oui{background:var(--tx);color:var(--bg);margin-bottom:4px}
+dialog .qr{display:block;width:min(62vw,250px,38vh);margin:2px auto 16px;background:#fff;border-radius:16px;padding:14px}dialog .qr[hidden],dialog input[hidden],dialog .non[hidden]{display:none}
+dialog input{display:block;width:100%;height:84px;margin:0 0 18px;border:0;border-radius:16px;background:var(--line);color:var(--tx);text-align:center;font:900 60px/84px "Big Shoulders Display";-moz-appearance:textfield;user-select:text;-webkit-user-select:text}dialog input::-webkit-inner-spin-button{-webkit-appearance:none}dialog input:focus{outline:3px solid var(--tx)}
+dialog .oui{background:var(--tx);color:var(--bg);margin-bottom:4px}dialog .oui:disabled{opacity:.35}
 @media(prefers-color-scheme:dark){dialog{background:#1A1A1C}dialog .oui{color:#000}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="app"></main>
-<dialog id="dlg"><h2 class="big"></h2><p></p><div class="pas" hidden><button aria-label="Partie précédente">−</button><div><b class="big"></b><em></em></div><button aria-label="Partie suivante">+</button></div><button class="oui"></button><button class="non"></button></dialog>
+<dialog id="dlg"><h2 class="big"></h2><p></p><svg class="qr" role="img" aria-label="Code QR de la partie" hidden></svg><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Numéro de la partie" hidden><button class="oui"></button><button class="non"></button></dialog>
 <script>
 const PAQUETS={"1":["TUQUE","CABANE","BALAI","PATIN","COURANT","AIGUILLE","MOUCHE","ORIGNAL","SIROP","BARRAGE","TEMPÊTE","BOUCHON","CLOCHE","RONDELLE","ÉCHELLE","DÉPANNEUR","FACTEUR","MARS","VOLANT","TIMBRE","TOILE","NOYAU","CHANDELLE","GRÈVE","FIL"]};
 const Q=new URLSearchParams(location.search), p=PAQUETS[Q.get('p')]?+Q.get('p'):1, MOTS=PAQUETS[p], N=String(p).padStart(2,'0');
 const K='motscouverts-'+p, app=document.getElementById('app'), dlg=document.getElementById('dlg');
-let S={partie:1,eq:null,ok:[]}, avant=null;
+let S={partie:1,eq:null,ok:[],vu:[]}, avant=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const lien=+Q.get('partie');
+if(lien>=1&&lien<=999&&!Q.get('eq')){if(lien!=S.partie)S={partie:lien,eq:null,ok:[],vu:S.vu};history.replaceState(null,'','?p='+p)}
 if(Q.get('eq'))S={partie:+Q.get('partie')||1,eq:Q.get('eq')=='non'?null:Q.get('eq'),ok:(Q.get('ok')||'').split(',').filter(Boolean)};
 if(!['plein','vide'].includes(S.eq))S.eq=null;
+S.vu=Array.isArray(S.vu)?S.vu:[];
 const garde=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 /* même paquet + même partie = même tirage sur les deux téléphones, sans réseau */
 function tirage(partie){
@@ -82,11 +88,30 @@ function tirage(partie){
   const fr=x=>x.sort((x,y)=>x.localeCompare(y,'fr'));
   return{un,[un]:fr(m.slice(0,9)),[deux]:fr(m.slice(9,17)),neutre:fr(m.slice(17,24)),trop:m[24],signe:A[r()*19|0]+D[r()*5|0]+A[r()*19|0]};
 }
+const ico='<svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 5h4.5c6 0 7 12 13.500 12H23M1 17h4.500c2.300 0 3.900-1.700 5.200-3.700M14.300 8.200C15.400 6.400 16.900 5 19 5h4M19.800 1.200 23.800 5l-4 3.800M19.800 13.200l4 3.800-4 3.800" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>';
+/* code QR (version 4, niveau L), fait dans le cell, sans réseau */
+function qr(txt){
+  const N=33,D=80,E=20,b=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)b.push(v>>i&1)},t=[...new TextEncoder().encode(txt)];
+  put(4,4);put(t.length,8);t.forEach(c=>put(c,8));put(0,Math.min(4,D*8-b.length));while(b.length%8)b.push(0);
+  const d=[];for(let i=0;i<b.length;i+=8)d.push(parseInt(b.slice(i,i+8).join(''),2));for(let i=0;d.length<D;i++)d.push(i%2?17:236);
+  const x=[],l=[];for(let i=0,v=1;i<255;i++){x[i]=v;l[v]=i;v=v<<1^(v>127?285:0)}
+  const mul=(a,c)=>a&&c?x[(l[a]+l[c])%255]:0;let g=[1];for(let i=0;i<E;i++){const n=[...g,0];g.forEach((c,j)=>n[j+1]^=mul(c,x[i]));g=n}
+  const r=[...d,...Array(E).fill(0)];for(let i=0;i<D;i++){const c=r[i];g.forEach((v,j)=>r[i+j]^=mul(v,c))}
+  const w=[...d,...r.slice(D)],m=[...Array(N)].map(()=>Array(N).fill(null)),s=(y,z,v)=>{if(y>=0&&z>=0&&y<N&&z<N)m[y][z]=v};
+  for(const[y,z]of[[0,0],[0,N-7],[N-7,0]])for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){const k=Math.max(Math.abs(i-3),Math.abs(j-3));s(y+i,z+j,k!=2&&k<4?1:0)}
+  for(let i=8;i<N-8;i++)m[6][i]=m[i][6]=i%2?0:1;
+  for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)m[26+i][26+j]=Math.max(Math.abs(i),Math.abs(j))==1?0:1;
+  let f=8;let e=f<<10;for(let i=14;i>=10;i--)if(e>>i&1)e^=1335<<i-10;f=(f<<10|e)^21522;
+  for(let i=0;i<15;i++){const v=f>>i&1;i<6?m[i][8]=v:i<8?m[i+1][8]=v:m[N-15+i][8]=v;i<8?m[8][N-1-i]=v:i<9?m[8][7]=v:m[8][14-i]=v}m[N-8][8]=1;
+  let k=0,up=true;for(let c=N-1;c>0;c-=2){if(c==6)c--;for(let i=0;i<N;i++){const y=up?N-1-i:i;for(const z of[c,c-1])if(m[y][z]===null){const v=k<800?w[k>>3]>>7-(k&7)&1:0;k++;m[y][z]=v^((y+z)%2?0:1)}}up=!up}
+  let o='';m.forEach((q,y)=>q.forEach((v,z)=>{if(v)o+=`M${z} ${y}h1v1h-1z`}));return`<path d="${o}" fill="#000" shape-rendering="crispEdges"/>`;
+}
 const X='<svg width="34" height="34" viewBox="-5.2 -5.2 10.4 10.4" aria-hidden="true"><path fill="currentColor" d="M-5.000 -3.091L-3.091 -5.000L0.000 -1.909L3.091 -5.000L5.000 -3.091L1.909 0.000L5.000 3.091L3.091 5.000L0.000 1.909L-3.091 5.000L-5.000 3.091L-1.909 0.000Z"/></svg>';
 const tete=T=>`<header><button data-saut>Paquet ${N}, <u>partie ${S.partie}</u></button><span class="sig">Signe<b>${T.signe}</b></span></header>`;
 const M=(c,d)=>`<svg class="${c}" viewBox="0 0 84 46" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 const motif={plein:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM80.8 14.43L72.94 3.2L77.82 3.2L80.8 7.45zM80.8 29.42L62.44 3.2L67.32 3.2L80.8 22.45zM80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.4 42.42L51.94 3.2L56.82 3.2L80.8 37.44zM69.17 42.8L41.44 3.2L46.33 3.2L74.05 42.8zM58.67 42.8L30.94 3.2L35.83 3.2L63.55 42.8zM48.17 42.8L20.45 3.2L25.33 3.2L53.06 42.8zM37.67 42.8L9.95 3.2L14.83 3.2L42.56 42.8zM27.18 42.8L3.2 8.56L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.6 3.58L32.06 42.8zM16.68 42.8L3.2 23.55L3.2 16.58L21.56 42.8zM6.18 42.8L3.2 38.55L3.2 31.57L11.06 42.8z'),vide:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM78.87 3.34L79.27 3.51L79.65 3.73L79.98 4.02L80.27 4.35L80.49 4.73L80.66 5.13L80.77 5.56L80.8 6L80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.27 42.49L78.87 42.66L78.44 42.77L78 42.8L76.27 42.8L76.27 3.2L78 3.2L78.44 3.23zM67.13 42.8L67.13 3.2L71.67 3.2L71.67 42.8zM58 42.8L58 3.2L62.53 3.2L62.53 42.8zM48.87 42.8L48.87 3.2L53.4 3.2L53.4 42.8zM39.73 42.8L39.73 3.2L44.27 3.2L44.27 42.8zM30.6 42.8L30.6 3.2L35.13 3.2L35.13 42.8zM21.47 42.8L21.47 3.2L26 3.2L26 42.8zM12.33 42.8L12.33 3.2L16.87 3.2L16.87 42.8zM6 42.8L5.56 42.77L5.13 42.66L4.73 42.49L4.35 42.27L4.02 41.98L3.73 41.65L3.51 41.27L3.34 40.87L3.23 40.44L3.2 40L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.73 3.51L5.13 3.34L5.56 3.23L6 3.2L7.73 3.2L7.73 42.8z')}, mini={plein:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM78 36.06L56.95 6L67.33 6L78 21.24zM59.4 40L35.59 6L45.97 6L69.77 40zM38.03 40L14.23 6L24.6 6L48.41 40zM16.67 40L6 24.76L6 9.94L27.05 40z'),vide:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM75.93 6.15L76.36 6.33L76.76 6.57L77.12 6.88L77.43 7.24L77.67 7.64L77.85 8.07L77.96 8.53L78 9L78 37L77.96 37.47L77.85 37.93L77.67 38.36L77.43 38.76L77.12 39.12L76.76 39.43L76.36 39.67L75.93 39.85L75.47 39.96L75 40L70.8 40L70.8 6L75 6L75.47 6.04zM54.6 40L54.6 6L61.8 6L61.8 40zM38.4 40L38.4 6L45.6 6L45.6 40zM22.2 40L22.2 6L29.4 6L29.4 40zM9 40L8.53 39.96L8.07 39.85L7.64 39.67L7.24 39.43L6.88 39.12L6.57 38.76L6.33 38.36L6.15 37.93L6.04 37.47L6 37L6 9L6.04 8.53L6.15 8.07L6.33 7.64L6.57 7.24L6.88 6.88L7.24 6.57L7.64 6.33L8.07 6.15L8.53 6.04L9 6L13.2 6L13.2 40z')};
 const nom={plein:'Équipe 1',vide:'Équipe 2'};
+const compte=n=>n?'il en reste '+n:'c’est gagné';
 const li=m=>`<li><button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button></li>`;
 function dessine(){
   const T=tirage(S.partie);
@@ -95,40 +120,49 @@ function dessine(){
     app.className='';app.innerHTML=tete(T)+`<div class="choix">
       <button class="slab r" data-eq="plein"><small>${t('plein')}</small>${motif.plein}<span class="big">Équipe 1</span></button>
       <button class="slab b" data-eq="vide"><small>${t('vide')}</small>${motif.vide}<span class="big">Équipe 2</span></button>
-      <p class="aide">Même signe que l’autre chef? Vas-y.<br>Ça marche sans réseau une fois la page ouverte.</p>
+      <button class="mele big" data-mele>${ico}Mélanger les mots</button>
+      <button class="aide" data-saut>Deux cells? <u>Montrer le code</u></button>
       ${avant&&avant.partie!=S.partie?`<button class="retour" data-recule>Revenir à la partie ${avant.partie}</button>`:''}</div>`;
   }else{
     const moi=S.eq,eux=moi=='plein'?'vide':'plein',reste=T[moi].filter(m=>!S.ok.includes(m)).length;
     app.className=moi;app.innerHTML=tete(T)+`
-      <div class="titre"><span class="big moi">${mini[moi]}${nom[moi]}, ${reste?'il en reste '+reste:'c’est gagné'}</span><h3>À éviter</h3></div>
+      <div class="titre">${mini[moi]}<span class="big">${nom[moi]}</span><b>${compte(reste)}</b></div>
       <div class="cols"><div class="mots moi">${T[moi].map(m=>`<button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button>`).join('')}</div>
-      <div class="evite"><ul class="eux"><small>${mini[eux]}${nom[eux]}</small>${T[eux].map(li).join('')}</ul>
+      <div class="evite"><ul class="eux"><small>À éviter : ${nom[eux]}</small>${T[eux].map(li).join('')}</ul>
       <ul class="neutre gr"><small>Neutres</small>${T.neutre.map(li).join('')}</ul></div></div>
       <div class="trop"><div><small>Le mot de trop</small><div class="big">${T.trop}</div></div>${X}</div>
-      <nav><button data-eqq>Changer d’équipe</button><button data-neuf>Nouvelle partie</button></nav>`;
+      <nav><button class="flip" data-flip>${mini[eux]}<span><small>Changer pour</small><span class="big">${nom[eux]}</span></span></button><button data-mele>${ico}Mélanger</button></nav>`;
   }
 }
-function va(n){if(n==S.partie)return;avant=S;S={partie:n,eq:null,ok:[]}}
-function saute(){
-  let n=S.partie;demande('Quelle partie?','Les deux cells doivent montrer la même partie et le même signe.','','Annuler',()=>va(n));
-  const pas=dlg.querySelector('.pas'),o=dlg.querySelector('.oui'),v=()=>{pas.querySelector('b').textContent=n;pas.querySelector('em').textContent='Signe '+tirage(n).signe;o.textContent=n==S.partie?'Rester à la partie '+n:'Aller à la partie '+n};
-  pas.hidden=false;const [a,,b]=pas.children;a.onclick=()=>{n=Math.max(1,n-1);v()};b.onclick=()=>{n=Math.min(999,n+1);v()};v();
+function va(n){if(n==S.partie)return;avant=S;S={partie:n,eq:null,ok:[],vu:[...S.vu.filter(x=>x!=S.partie),S.partie].slice(-600)}}
+/* au hasard, jamais une partie déjà jouée sur ce cell */
+function hasard(){let n;do n=1+Math.floor(Math.random()*999);while(n==S.partie||S.vu.includes(n));return n}
+const el=s=>dlg.querySelector(s);
+function feuille(titre,txt,oui,f,non,g){
+  el('.qr').toggleAttribute('hidden',true);el('input').hidden=true;el('h2').textContent=titre;el('p').textContent=txt;
+  const o=el('.oui'),n=el('.non');o.textContent=oui;o.disabled=false;n.hidden=!non;n.textContent=non||'';o.onclick=f;n.onclick=g||(()=>dlg.close());if(!dlg.open)dlg.showModal();
 }
-function demande(titre,txt,oui,non,f){
-  dlg.querySelector('.pas').hidden=true;dlg.querySelector('h2').textContent=titre;dlg.querySelector('p').textContent=txt;
-  const o=dlg.querySelector('.oui'),n=dlg.querySelector('.non');o.textContent=oui;n.textContent=non;
-  o.onclick=()=>{dlg.close();f();garde();dessine();scrollTo(0,0)};n.onclick=()=>dlg.close();dlg.showModal();
+const demande=(t,x,oui,f)=>feuille(t,x,oui,()=>{dlg.close();f();garde();dessine();scrollTo(0,0)},'Annuler');
+function partage(){
+  feuille('Partie '+S.partie,'L’autre chef scanne ce code avec son cell pour avoir le même mélange.','C’est bon',()=>dlg.close(),'Entrer un numéro de partie',numero);
+  const q=el('.qr');q.setAttribute('viewBox','0 0 33 33');q.innerHTML=qr(location.origin+location.pathname+'?p='+p+'&partie='+S.partie);q.removeAttribute('hidden');
 }
+function numero(){
+  const i=el('input'),ok=()=>+i.value>=1&&+i.value<=999;
+  feuille('Quel numéro?','Le numéro de partie est en haut de l’écran de l’autre chef.','Aller à cette partie',()=>{if(!ok())return;const n=+i.value;dlg.close();va(n);garde();dessine();scrollTo(0,0)},'Annuler');
+  i.hidden=false;i.value='';const o=el('.oui'),v=()=>{i.value=i.value.replace(/\D/g,'');o.disabled=!ok()};i.oninput=v;i.onkeydown=e=>{if(e.key=='Enter')o.click()};v();i.focus();
+}
+function melange(){if(dlg.open)dlg.close();va(hasard());garde();dessine();scrollTo(0,0)}
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.eq){S.eq=d.eq;avant=null;garde();dessine();scrollTo(0,0)}
   else if(d.mot){const i=S.ok.indexOf(d.mot);i<0?S.ok.push(d.mot):S.ok.splice(i,1);garde();
     const on=i<0;b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on);
-    const n=tirage(S.partie)[S.eq].filter(m=>!S.ok.includes(m)).length;app.querySelector('.titre .big').lastChild.textContent=nom[S.eq]+', '+(n?'il en reste '+n:'c’est gagné')}
+    const n=tirage(S.partie)[S.eq].filter(m=>!S.ok.includes(m)).length;app.querySelector('.titre b').textContent=compte(n)}
   else if('recule' in d){S=avant;avant=null;garde();dessine()}
-  else if('eqq' in d)demande('Changer d’équipe?','Tu reviens au choix Équipe 1 ou Équipe 2. Tes mots barrés restent barrés.','Changer d’équipe','Annuler',()=>{S.eq=null});
-  else if('neuf' in d)demande('Partie '+(S.partie+1)+'?','Tout le monde change de mots. L’autre chef doit le faire aussi sur son cell.','Commencer la partie '+(S.partie+1),'Annuler',()=>va(S.partie+1));
-  else if('saut' in d)saute();
+  else if('flip' in d){S.eq=S.eq=='plein'?'vide':'plein';garde();dessine()}
+  else if('mele' in d){if(S.eq)feuille('On mélange?','Mêmes cartes, nouveaux mots pour chaque équipe. La partie en cours s’arrête.','Mélanger',melange,'Annuler');else melange()}
+  else if('saut' in d)partage();
 });
 dessine();
 if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
