@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
 main{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px)}
 @media(max-width:350px){main{padding-left:14px;padding-right:14px}}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:15px}
-header button{font-weight:700;min-height:44px;margin:-12px 0;display:block}header u{text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:var(--bar2)}header .sig{color:var(--t2)}header .sig b{font:900 20px/1 "Big Shoulders Display";letter-spacing:.06em;color:var(--tx);margin-left:5px}
+header button{font-weight:700;min-height:44px;margin:-12px 0;display:block}header u{text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:var(--bar2)}header .sig{color:var(--t2)}
 svg{display:block}
 /* choix */
 .choix{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:14px}
@@ -216,15 +216,16 @@ if(lien>=1&&lien<=999&&lj!==undefined&&!Q.get('eq')){if(lien!=S.partie||!memes(l
 if(Q.get('eq'))S=Object.assign(neuf(+Q.get('partie')||1,lj||null),{eq:Q.get('eq')=='non'?null:Q.get('eq'),ok:(Q.get('ok')||'').split(',').filter(Boolean)});
 if(!['plein','vide'].includes(S.eq))S.eq=null;
 const garde=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+if(lien)garde();
 /* mêmes 25 mots + même partie = même tirage sur les deux téléphones, sans réseau */
 function tirage(partie){
   let h=1;if(S.j){h=2166136261;for(const i of S.j)h=Math.imul(h^i,16777619)>>>0}let a=(Math.imul(h,2654435761)^Math.imul(partie,1597334677))>>>0;
   const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   for(let i=0;i<5;i++)r();
   const m=(S.j||BASE).map(i=>PILE[i]);for(let i=24;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}
-  const un=r()<.5?'plein':'vide', deux=un=='plein'?'vide':'plein', A='ACDEFHJKLMNPRTUVWXY', D='34679';
+  const un=r()<.5?'plein':'vide', deux=un=='plein'?'vide':'plein';
   const fr=x=>x.sort((x,y)=>x.localeCompare(y,'fr'));
-  return{un,[un]:fr(m.slice(0,9)),[deux]:fr(m.slice(9,17)),neutre:fr(m.slice(17,24)),trop:m[24],signe:A[r()*19|0]+D[r()*5|0]+A[r()*19|0]};
+  return{un,[un]:fr(m.slice(0,9)),[deux]:fr(m.slice(9,17)),neutre:fr(m.slice(17,24)),trop:m[24]};
 }
 const ico='<svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 5h4.5c6 0 7 12 13.500 12H23M1 17h4.500c2.300 0 3.900-1.700 5.200-3.700M14.300 8.200C15.400 6.400 16.900 5 19 5h4M19.800 1.200 23.800 5l-4 3.800M19.800 13.200l4 3.800-4 3.800" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>';
 /* code QR (version 4 ou 5, niveau L), fait dans le cell, sans réseau */
@@ -245,7 +246,7 @@ function qr(txt){
   let o='';m.forEach((q,y)=>q.forEach((v,z)=>{if(v)o+=`M${z} ${y}h1v1h-1z`}));return`<path d="${o}" fill="#000" shape-rendering="crispEdges"/>`;
 }
 const X='<svg width="34" height="34" viewBox="-5.2 -5.2 10.4 10.4" aria-hidden="true"><path fill="currentColor" d="M-5.000 -3.091L-3.091 -5.000L0.000 -1.909L3.091 -5.000L5.000 -3.091L1.909 0.000L5.000 3.091L3.091 5.000L0.000 1.909L-3.091 5.000L-5.000 3.091L-1.909 0.000Z"/></svg>';
-const tete=T=>`<header><button data-saut><u>Partie ${S.partie}</u></button><span class="sig">Signe<b>${T.signe}</b></span></header>`;
+const tete=()=>`<header><span class="sig">Mots couverts</span><button data-saut><u>Partie ${S.partie}</u></button></header>`;
 const M=(c,d)=>`<svg class="${c}" viewBox="0 0 84 46" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 const motif={plein:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM80.8 14.43L72.94 3.2L77.82 3.2L80.8 7.45zM80.8 29.42L62.44 3.2L67.32 3.2L80.8 22.45zM80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.4 42.42L51.94 3.2L56.82 3.2L80.8 37.44zM69.17 42.8L41.44 3.2L46.33 3.2L74.05 42.8zM58.67 42.8L30.94 3.2L35.83 3.2L63.55 42.8zM48.17 42.8L20.45 3.2L25.33 3.2L53.06 42.8zM37.67 42.8L9.95 3.2L14.83 3.2L42.56 42.8zM27.18 42.8L3.2 8.56L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.6 3.58L32.06 42.8zM16.68 42.8L3.2 23.55L3.2 16.58L21.56 42.8zM6.18 42.8L3.2 38.55L3.2 31.57L11.06 42.8z'),vide:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM78.87 3.34L79.27 3.51L79.65 3.73L79.98 4.02L80.27 4.35L80.49 4.73L80.66 5.13L80.77 5.56L80.8 6L80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.27 42.49L78.87 42.66L78.44 42.77L78 42.8L76.27 42.8L76.27 3.2L78 3.2L78.44 3.23zM67.13 42.8L67.13 3.2L71.67 3.2L71.67 42.8zM58 42.8L58 3.2L62.53 3.2L62.53 42.8zM48.87 42.8L48.87 3.2L53.4 3.2L53.4 42.8zM39.73 42.8L39.73 3.2L44.27 3.2L44.27 42.8zM30.6 42.8L30.6 3.2L35.13 3.2L35.13 42.8zM21.47 42.8L21.47 3.2L26 3.2L26 42.8zM12.33 42.8L12.33 3.2L16.87 3.2L16.87 42.8zM6 42.8L5.56 42.77L5.13 42.66L4.73 42.49L4.35 42.27L4.02 41.98L3.73 41.65L3.51 41.27L3.34 40.87L3.23 40.44L3.2 40L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.73 3.51L5.13 3.34L5.56 3.23L6 3.2L7.73 3.2L7.73 42.8z')}, mini={plein:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM78 36.06L56.95 6L67.33 6L78 21.24zM59.4 40L35.59 6L45.97 6L69.77 40zM38.03 40L14.23 6L24.6 6L48.41 40zM16.67 40L6 24.76L6 9.94L27.05 40z'),vide:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM75.93 6.15L76.36 6.33L76.76 6.57L77.12 6.88L77.43 7.24L77.67 7.64L77.85 8.07L77.96 8.53L78 9L78 37L77.96 37.47L77.85 37.93L77.67 38.36L77.43 38.76L77.12 39.12L76.76 39.43L76.36 39.67L75.93 39.85L75.47 39.96L75 40L70.8 40L70.8 6L75 6L75.47 6.04zM54.6 40L54.6 6L61.8 6L61.8 40zM38.4 40L38.4 6L45.6 6L45.6 40zM22.2 40L22.2 6L29.4 6L29.4 40zM9 40L8.53 39.96L8.07 39.85L7.64 39.67L7.24 39.43L6.88 39.12L6.57 38.76L6.33 38.36L6.15 37.93L6.04 37.47L6 37L6 9L6.04 8.53L6.15 8.07L6.33 7.64L6.57 7.24L6.88 6.88L7.24 6.57L7.64 6.33L8.07 6.15L8.53 6.04L9 6L13.2 6L13.2 40z')};
 const c={plein:'e1',vide:'e2'};
@@ -258,7 +259,7 @@ function dessine(){
   const T=tirage(S.partie);
   if(!S.eq){
     const t=e=>T.un==e?'9 mots, tu commences':'8 mots';
-    app.className='';app.innerHTML=tete(T)+`<div class="choix">
+    app.className='';app.innerHTML=tete()+`<div class="choix">
       <button class="slab r e1" data-eq="plein"><small>${t('plein')}</small>${motif.plein}<span class="big">Équipe 1</span></button>
       <button class="slab b e2" data-eq="vide"><small>${t('vide')}</small>${motif.vide}<span class="big">Équipe 2</span></button>
       <button class="mele big" data-mele>${ico}Mélanger les mots</button>
@@ -267,7 +268,7 @@ function dessine(){
       ${avant&&(avant.partie!=S.partie||!memes(avant.j,S.j))?`<button class="retour" data-recule>Revenir à la partie ${avant.partie}</button>`:''}</div>`;
   }else{
     const moi=S.eq,eux=moi=='plein'?'vide':'plein',reste=T[moi].filter(m=>!S.ok.includes(m)).length;
-    app.className=moi;app.innerHTML=tete(T)+`
+    app.className=moi;app.innerHTML=tete()+`
       <div class="titre ${c[moi]}">${mini[moi]}<span class="big">${nom[moi]}</span><b>${compte(reste)}</b></div>
       <div class="cols"><div class="mots moi ${c[moi]}">${T[moi].map(m=>`<button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button>`).join('')}</div>
       <div class="evite"><ul class="eux ${c[eux]}"><small>À éviter : ${nom[eux]}</small>${T[eux].map(li).join('')}</ul>
@@ -286,13 +287,8 @@ function feuille(titre,txt,oui,f,non,g){
 }
 const demande=(t,x,oui,f)=>feuille(t,x,oui,()=>{dlg.close();f();garde();dessine();scrollTo(0,0)},'Annuler');
 function partage(){
-  feuille('Partie '+S.partie,'L’autre chef scanne ce code avec son cell pour avoir les mêmes mots.','C’est bon',()=>dlg.close(),S.j?'':'Entrer un numéro de partie',numero);
+  feuille('Partie '+S.partie,'L’autre chef scanne ce code avec son cell pour avoir les mêmes mots.','C’est bon',()=>dlg.close());
   const q=el('.qr');const u=location.origin+location.pathname+(S.j?'?m='+code(S.j):'?p=1')+'&partie='+S.partie,n=u.length>78?37:33;q.setAttribute('viewBox',`0 0 ${n} ${n}`);q.innerHTML=qr(u);q.removeAttribute('hidden');
-}
-function numero(){
-  const i=el('input'),ok=()=>+i.value>=1&&+i.value<=999;
-  feuille('Quel numéro?','Le numéro de partie est en haut de l’écran de l’autre chef.','Aller à cette partie',()=>{if(!ok())return;const n=+i.value;dlg.close();va(n);garde();dessine();scrollTo(0,0)},'Annuler');
-  dlg.className='haut';i.inputMode='numeric';i.maxLength=3;i.setAttribute('aria-label','Numéro de la partie');i.hidden=false;i.value='';const o=el('.oui'),v=()=>{i.value=i.value.replace(/\D/g,'');o.disabled=!ok()};i.oninput=v;i.onkeydown=e=>{if(e.key=='Enter')o.click()};v();i.focus();
 }
 function melange(){if(dlg.open)dlg.close();va(hasard());garde();dessine();scrollTo(0,0)}
 /* --- la photo : lue ici, dans le cell, jamais envoyée --- */
