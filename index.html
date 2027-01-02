@@ -54,45 +54,182 @@ svg{display:block}
 .trop .big{font-size:clamp(40px,12.3vw,52px);line-height:.82}
 nav{display:flex;align-items:center;gap:18px;padding-top:12px}
 nav button{font-weight:700;min-height:54px;flex:none}nav .flip{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--sol);color:#fff;border-radius:16px}nav .flip .big{display:block;font-size:25px;line-height:.88}nav .flip small{display:block;font-size:12px;line-height:1;margin-bottom:3px}nav .flip:active{opacity:.8}
-.choix .retour{min-height:30px;margin:-6px 0 -4px}@media(max-height:600px){main{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.choix{gap:9px;padding-top:10px}.slab{padding:14px 20px 13px;gap:9px;border-radius:24px}.slab .big{font-size:58px}.mele{min-height:50px;font-size:24px}.evite{padding-top:4px}.evite small{padding-bottom:1px}.titre{margin:9px 0 3px;padding:6px 12px}.titre .big{font-size:24px}.titre .mini{width:33px;height:18px}.trop{margin-top:6px;padding-top:7px;padding-bottom:8px}.trop .big{font-size:34px}nav{padding-top:8px}nav button{min-height:44px}nav .flip .big{font-size:21px}nav .flip small{margin-bottom:2px}.mots button{min-height:28px}.trop small{margin-bottom:5px}.evite .gr{margin-top:10px}}
+.choix .retour{min-height:30px;margin:-6px 0 -4px}@media(max-height:600px){.slab{min-height:96px}.slab .motif{min-height:24px}main{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.choix{gap:9px;padding-top:10px}.slab{padding:14px 20px 13px;gap:9px;border-radius:24px}.slab .big{font-size:58px}.mele{min-height:50px;font-size:24px}.evite{padding-top:4px}.evite small{padding-bottom:1px}.titre{margin:9px 0 3px;padding:6px 12px}.titre .big{font-size:24px}.titre .mini{width:33px;height:18px}.trop{margin-top:6px;padding-top:7px;padding-bottom:8px}.trop .big{font-size:34px}nav{padding-top:8px}nav button{min-height:44px}nav .flip .big{font-size:21px}nav .flip small{margin-bottom:2px}.mots button{min-height:28px}.trop small{margin-bottom:5px}.evite .gr{margin-top:10px}}
+/* photo de la table */
+.photo{background:none;color:var(--tx);box-shadow:inset 0 0 0 2.5px var(--tx)}
+.lit{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}.lit canvas{width:100%;border-radius:20px;display:block;animation:lit 1.1s ease-in-out infinite alternate}@keyframes lit{to{opacity:.5}}.lit .big{font-size:38px}.lit p{color:var(--t2);font-size:16px}
+.verif{flex:1;display:flex;flex-direction:column;padding-top:14px}.verif h1{font-size:42px;font-weight:900;line-height:.9}.verif p{color:var(--t2);font-size:16px;margin:8px 0 14px}
+.table{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:auto}.table button{height:clamp(46px,8.2vh,64px);min-width:0;border-radius:9px;background:#fff;color:#0A0A0A;border:3.5px solid #0A0A0A;text-align:center;overflow:hidden;white-space:nowrap;font-size:20px}
+@media(prefers-color-scheme:dark){.table button{border-color:#8A8A90}}
+.table .vide{background:none;border:2.5px dashed var(--bar2);color:var(--tx);font-size:28px}.table .doute{border-color:var(--t1);box-shadow:0 0 0 2px var(--t1)}
+.verif .mele{margin-top:14px}.verif .mele:disabled{opacity:.3}.verif .autre{display:flex}.verif .autre button{flex:1;text-align:center;font-weight:700;min-height:50px;margin-bottom:-8px}
+@media(max-height:600px){.verif{padding-top:8px}.verif h1{font-size:34px}.verif p{margin:5px 0 9px;font-size:15px}.table button{height:44px}.verif .mele{margin-top:9px}.verif .autre button{min-height:44px}}
 /* feuille */
+dialog.haut{margin:0 auto auto;border-radius:0 0 22px 22px;padding:calc(env(safe-area-inset-top) + 22px) 18px 14px}dialog.lettres input{font-size:38px;height:70px;line-height:70px;text-transform:uppercase}
+dialog .props{display:flex;flex-direction:column;min-height:216px;margin:-6px 0 8px}dialog .props[hidden]{display:none}dialog .props button{font:900 30px/1 "Big Shoulders Display";min-height:54px;border-bottom:1.5px solid var(--line);border-radius:0}
 dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:100%;max-width:460px;margin:auto auto 0;border-radius:22px 22px 0 0;padding:26px 18px calc(env(safe-area-inset-bottom) + 18px)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h2{font-size:38px;line-height:.95;margin-bottom:10px}dialog p{font-size:17px;margin-bottom:20px}
 dialog button{display:block;width:100%;text-align:center;min-height:54px;font-weight:700;font-size:17px;border-radius:12px}
 dialog .qr{display:block;width:min(62vw,250px,38vh);margin:2px auto 16px;background:#fff;border-radius:16px;padding:14px}dialog .qr[hidden],dialog input[hidden],dialog .non[hidden]{display:none}
 dialog input{display:block;width:100%;height:84px;margin:0 0 18px;border:0;border-radius:16px;background:var(--line);color:var(--tx);text-align:center;font:900 60px/84px "Big Shoulders Display";-moz-appearance:textfield;user-select:text;-webkit-user-select:text}dialog input::-webkit-inner-spin-button{-webkit-appearance:none}dialog input:focus{outline:3px solid var(--tx)}
-dialog .oui{background:var(--tx);color:var(--bg);margin-bottom:4px}dialog .oui:disabled{opacity:.35}
+dialog .oui{background:var(--tx);color:var(--bg);margin-bottom:4px}dialog .oui:disabled{opacity:.35}dialog .oui[hidden]{display:none}
 @media(prefers-color-scheme:dark){dialog{background:#1A1A1C}dialog .oui{color:#000}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="app"></main>
-<dialog id="dlg"><h2 class="big"></h2><p></p><svg class="qr" role="img" aria-label="Code QR de la partie" hidden></svg><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="Numéro de la partie" hidden><button class="oui"></button><button class="non"></button></dialog>
+<dialog id="dlg"><h2 class="big"></h2><p></p><svg class="qr" role="img" aria-label="Code QR de la partie" hidden></svg><input type="text" autocomplete="off" autocorrect="off" spellcheck="false" hidden><div class="props" hidden></div><button class="oui"></button><button class="non"></button></dialog><input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <script>
-const PAQUETS={"1":["TUQUE","CABANE","BALAI","PATIN","COURANT","AIGUILLE","MOUCHE","ORIGNAL","SIROP","BARRAGE","TEMPÊTE","BOUCHON","CLOCHE","RONDELLE","ÉCHELLE","DÉPANNEUR","FACTEUR","MARS","VOLANT","TIMBRE","TOILE","NOYAU","CHANDELLE","GRÈVE","FIL"]};
-const Q=new URLSearchParams(location.search), p=PAQUETS[Q.get('p')]?+Q.get('p'):1, MOTS=PAQUETS[p], N=String(p).padStart(2,'0');
-const K='motscouverts-'+p, app=document.getElementById('app'), dlg=document.getElementById('dlg');
-let S={partie:1,eq:null,ok:[],vu:[]}, avant=null;
+/* Lit les mots sur une photo des cartes, dans le cell, sans rien envoyer.
+   Chaque carte a une fenêtre blanche (83 x 45 mm) dans un cadre noir : on trouve les fenêtres, on les redresse,
+   puis on compare avec l'image de chaque mot du jeu. */
+const LIRE=(()=>{
+  const FW=83,FH=45,Z=3,HW=FW*Z,HH=Math.floor(FH*Z/2),LW=FW,LH=22,PT=72/25.4;
+  let modeles=null;
+  /* moyenne nulle, norme 1 */
+  const norme=a=>{let m=0;for(const v of a)m+=v;m/=a.length;let s=0;for(let i=0;i<a.length;i++){a[i]-=m;s+=a[i]*a[i]}s=Math.sqrt(s)||1;for(let i=0;i<a.length;i++)a[i]/=s;return a};
+  const reduit=h=>{const o=new Float32Array(LW*LH);for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){let s=0;for(let j=0;j<Z;j++)for(let i=0;i<Z;i++)s+=h[(y*Z+j)*HW+x*Z+i];o[y*LW+x]=s/9}return o};
+  const flou=(h,w,n)=>{const o=new Float32Array(h.length);for(let y=0;y<n;y++)for(let x=0;x<w;x++){let s=0,k=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=x+i,b=y+j;if(a>=0&&b>=0&&a<w&&b<n){s+=h[b*w+a];k++}}o[y*w+x]=s/k}return o};
+  async function prepare(mots){
+    if(modeles&&modeles.n==mots.length)return;
+    await document.fonts.load('900 45px "Big Shoulders Display"','ÉŒ');
+    const c=document.createElement('canvas');c.width=HW;c.height=HH;const g=c.getContext('2d',{willReadFrequently:true}),k=Z/PT;
+    const L=[],H=[];
+    for(const m of mots){
+      g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,HW,HH);g.fillStyle='#000';
+      let t=45,pos,b;
+      for(t of[45,42,39,36]){g.font=`900 ${t}px "Big Shoulders Display"`;let x=0;pos=[];for(let i=0;i<m.length;i++){if(i)x+=g.measureText(m[i-1]+m[i]).width-g.measureText(m[i]).width+.015*t;pos.push(x)}
+        const a=g.measureText(m[0]).actualBoundingBoxLeft,z=x+g.measureText(m[m.length-1]).actualBoundingBoxRight;b=[-a,z];if(z+a<=211.7)break}
+      /* moitié du bas de la fenêtre : la ligne du mot est à 19,5 pt du bord de la carte */
+      g.setTransform(k,0,0,k,HW/2-k*(b[0]+b[1])/2,(FH*PT-(19.5-(144-FH*PT)/2))*k-(FH*Z-HH));
+      [...m].forEach((ch,i)=>g.fillText(ch,pos[i],0));
+      const d=g.getImageData(0,0,HW,HH).data,h=new Float32Array(HW*HH);for(let i=0;i<h.length;i++)h[i]=d[i*4];
+      L.push(norme(reduit(h)));H.push(norme(flou(h,HW,HH)));
+      if(L.length%60==0)await new Promise(r=>setTimeout(r));
+    }
+    modeles={n:mots.length,L,H};
+  }
+  function composantes(blanc,W,H,f){
+    const lab=new Int32Array(W*H),pile=new Int32Array(W*H),min=W*H*.0006,max=W*H*.16;let n=0;
+    for(let s=0;s<W*H;s++){
+      if(!blanc[s]||lab[s])continue;n++;let p=0,q=0;pile[q++]=s;lab[s]=n;let bord=false;
+      while(p<q){const i=pile[p++],x=i%W;if(x==0||x==W-1||i<W||i>=W*(H-1))bord=true;
+        if(x>0&&blanc[i-1]&&!lab[i-1]){lab[i-1]=n;pile[q++]=i-1}if(x<W-1&&blanc[i+1]&&!lab[i+1]){lab[i+1]=n;pile[q++]=i+1}
+        if(i>=W&&blanc[i-W]&&!lab[i-W]){lab[i-W]=n;pile[q++]=i-W}if(i<W*(H-1)&&blanc[i+W]&&!lab[i+W]){lab[i+W]=n;pile[q++]=i+W}}
+      if(!bord&&q>min&&q<max)f(pile.subarray(0,q),W);
+    }
+  }
+  const croix=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  function quad(px,W){
+    let x0=1e9,x1=0,y0=1e9,y1=0;for(const i of px){const x=i%W,y=i/W|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    const w=x1-x0+1,h=y1-y0+1;if(w<24||h<14)return null;
+    const g=new Int32Array(h).fill(1e9),d=new Int32Array(h).fill(-1),t=new Int32Array(w).fill(1e9),b=new Int32Array(w).fill(-1);
+    for(const i of px){const x=i%W-x0,y=(i/W|0)-y0;if(x<g[y])g[y]=x;if(x>d[y])d[y]=x;if(y<t[x])t[x]=y;if(y>b[x])b[x]=y}
+    const E=[];for(let y=0;y<h;y++)if(d[y]>=0)E.push([g[y]-.5,y],[d[y]+.5,y]);for(let x=0;x<w;x++)if(b[x]>=0)E.push([x,t[x]-.5],[x,b[x]+.5]);
+    const P=E.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),U=[],V=[];
+    for(const p of P){while(U.length>1&&croix(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)}for(const p of P.reverse()){while(V.length>1&&croix(V[V.length-2],V[V.length-1],p)<=0)V.pop();V.push(p)}
+    const K=U.slice(0,-1).concat(V.slice(0,-1));let best=null;
+    for(let i=0;i<K.length;i++){const a=K[i],c=K[(i+1)%K.length],l=Math.hypot(c[0]-a[0],c[1]-a[1]);if(l<1)continue;const ux=(c[0]-a[0])/l,uy=(c[1]-a[1])/l;let s0=1e9,s1=-1e9,r0=1e9,r1=-1e9;
+      for(const p of K){const s=p[0]*ux+p[1]*uy,r=-p[0]*uy+p[1]*ux;s0=Math.min(s0,s);s1=Math.max(s1,s);r0=Math.min(r0,r);r1=Math.max(r1,r)}const A=(s1-s0)*(r1-r0);if(!best||A<best.A)best={A,ux,uy,s0,s1,r0,r1}}
+    if(!best)return null;let{ux,uy,s0,s1,r0,r1}=best;
+    if(r1-r0>s1-s0){[ux,uy]=[uy,-ux];const q=[s0,s1];s0=-r1;s1=-r0;r0=q[0];r1=q[1]}
+    const lw=s1-s0,lh=r1-r0,F=E.map(p=>[p[0]*ux+p[1]*uy-s0,-p[0]*uy+p[1]*ux-r0]);
+    /* une droite par côté, sans les coins ronds */
+    const droite=(sel,u,v)=>{let Q=F.filter(sel).map(p=>[p[u],p[v]]);for(let k=0;k<3;k++){if(Q.length<6)return null;let sx=0,sy=0,xx=0,xy=0;for(const[a,c]of Q){sx+=a;sy+=c;xx+=a*a;xy+=a*c}const n=Q.length,D=n*xx-sx*sx;if(!D)return null;const m=(n*xy-sx*sy)/D,q=(sy-m*sx)/n;if(k==2)return[m,q];const e=Q.map(([a,c])=>Math.abs(c-m*a-q)),o=e.slice().sort((a,b)=>a-b)[e.length*.8|0];Q=Q.filter((_,i)=>e[i]<=o+.3)}};
+    const tol=.22*lh,c1=p=>p[0]>.13*lw&&p[0]<.87*lw,c2=p=>p[1]>.22*lh&&p[1]<.78*lh;
+    const T=droite(p=>c1(p)&&p[1]<tol,0,1),B=droite(p=>c1(p)&&p[1]>lh-tol,0,1),G=droite(p=>c2(p)&&p[0]<tol,1,0),D=droite(p=>c2(p)&&p[0]>lw-tol,1,0);if(!T||!B||!G||!D)return null;
+    const X=(h,v)=>{const y=(h[0]*v[1]+h[1])/(1-h[0]*v[0]),x=v[0]*y+v[1];const s=x+s0,r=y+r0;return[s*ux-r*uy+x0,s*uy+r*ux+y0]};
+    const q=[X(T,G),X(T,D),X(B,D),X(B,G)],L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),l=[L(q[0],q[1]),L(q[1],q[2]),L(q[2],q[3]),L(q[3],q[0])];
+    const rap=(l[0]+l[2])/(l[1]+l[3]),aire=Math.abs(q.reduce((s,p,i)=>{const n=q[(i+1)%4];return s+p[0]*n[1]-p[1]*n[0]},0))/2;
+    if(!(rap>1.15&&rap<3.2)||Math.max(l[0]/l[2],l[2]/l[0])>1.7||Math.max(l[1]/l[3],l[3]/l[1])>1.7||px.length<.42*aire||px.length>1.06*aire)return null;
+    return{q,aire,cx:(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,cy:(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4,ux,uy};
+  }
+  function redresse(g,W,H,q){
+    const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+    const a6=(dx3*dy2-dx2*dy3)/det,a7=(dx1*dy3-dx3*dy1)/det,a=x1-x0+a6*x1,b=x3-x0+a7*x3,d=y1-y0+a6*y1,e=y3-y0+a7*y3,N=FH*Z,o=new Float32Array(HW*N);
+    for(let j=0;j<N;j++)for(let i=0;i<HW;i++){const u=(i+.5)/HW,v=(j+.5)/N,w=a6*u+a7*v+1,x=(a*u+b*v+x0)/w-.5,y=(d*u+e*v+y0)/w-.5,X=Math.max(0,Math.min(W-2,Math.floor(x))),Y=Math.max(0,Math.min(H-2,Math.floor(y))),fx=Math.max(0,Math.min(1,x-X)),fy=Math.max(0,Math.min(1,y-Y)),k=Y*W+X;
+      o[j*HW+i]=(g[k]*(1-fx)+g[k+1]*fx)*(1-fy)+(g[k+W]*(1-fx)+g[k+W+1]*fx)*fy}
+    return o;
+  }
+  const decale=(h,w,n,dx,dy)=>{const o=new Float32Array(w*n);for(let y=0;y<n;y++){const b=Math.max(0,Math.min(n-1,y+dy))*w;for(let x=0;x<w;x++)o[y*w+x]=h[b+Math.max(0,Math.min(w-1,x+dx))]}return o};
+  const largeur=(h,e)=>{const o=new Float32Array(h.length);for(let x=0;x<HW;x++){const a=Math.max(0,Math.min(HW-1.001,(x-HW/2)*e+HW/2)),i=a|0,f=a-i;for(let y=0;y<HH;y++)o[y*HW+x]=h[y*HW+i]*(1-f)+h[y*HW+i+1]*f}return o};
+  const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+  function reconnait(im){
+    const N=FH*Z,bas=new Float32Array(HW*HH),haut=new Float32Array(HW*HH);
+    for(let i=0;i<HW*HH;i++){bas[i]=im[(N-HH)*HW+i];haut[i]=im[HH*HW-1-i]}
+    const notes=new Map();
+    for(const h of[bas,haut]){
+      const l=reduit(h),s=new Float32Array(modeles.n).fill(-1);
+      for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const v=norme(decale(l,LW,LH,dx,dy));for(let k=0;k<s.length;k++){const r=dot(v,modeles.L[k]);if(r>s[k])s[k]=r}}
+      const top=[...s.keys()].sort((a,b)=>s[b]-s[a]).slice(0,6);if(s[top[0]]<.3)continue;
+      const f=flou(h,HW,HH),best=new Map(),ou=new Map();
+      for(let dy=-4;dy<5;dy+=2)for(let dx=-4;dx<5;dx+=2){const v=norme(decale(f,HW,HH,dx,dy));for(const k of top){const r=dot(v,modeles.H[k]);if(!(best.get(k)>=r)){best.set(k,r);ou.set(k,[dx,dy])}}}
+      /* les 3 meilleurs de plus près : au pixel, un peu plus large ou plus étroit */
+      const t3=[...best].sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+      for(const e of[.975,1,1.025]){const z=e==1?f:largeur(f,e);for(const k of t3){const[X,Y]=ou.get(k);for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const r=dot(norme(decale(z,HW,HH,X+dx,Y+dy)),modeles.H[k]);if(r>best.get(k))best.set(k,r)}}}
+      for(const[k,r]of best){const o=notes.get(k)||[];o.push(r);notes.set(k,o)}
+    }
+    if(!notes.size)return{k:-1,s:0,ecart:0};
+    const R=[...notes].map(([k,v])=>({k,s:Math.max(...v)*.6+(v.length>1?(v[0]+v[1])/2:Math.max(...v)*.5)*.4})).sort((a,b)=>b.s-a.s);
+    return{k:R[0].k,s:R[0].s,ecart:R[0].s-(R[1]?R[1].s:0)};
+  }
+  /* src : image ou canvas ; rend une carte par mot lu, dans l'ordre de la table */
+  async function lis(src,mots,sw,sh){
+    await prepare(mots);
+    const k=Math.min(1,2000/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=(d[i*4]*77+d[i*4+1]*151+d[i*4+2]*28)>>8;c.width=c.height=0;
+    const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let s=0;for(let i=0;i<W;i++){s+=g[y*W+i];I[(y+1)*(W+1)+i+1]=I[y*(W+1)+i+1]+s}}
+    const C=[],blanc=new Uint8Array(W*H),garde=(px,w)=>{const q=quad(px,w);if(!q)return;const p=C.find(o=>Math.hypot(o.cx-q.cx,o.cy-q.cy)<.25*Math.sqrt(q.aire));if(!p){C.push(Object.assign(q,{alt:[]}))}else if(p.alt.length<3)p.alt.push(q)};
+    for(const[f,m]of[[.11,1.02],[.2,.95],[.06,1.05],[.35,1]]){const r=Math.round(Math.min(W,H)*f/2);
+      for(let y=0;y<H;y++){const a=Math.max(0,y-r),b=Math.min(H,y+r+1);for(let i=0;i<W;i++){const e=Math.max(0,i-r),z=Math.min(W,i+r+1);blanc[y*W+i]=g[y*W+i]*(b-a)*(z-e)>(I[b*(W+1)+z]-I[a*(W+1)+z]-I[b*(W+1)+e]+I[a*(W+1)+e])*m?1:0}}
+      composantes(blanc,W,H,garde);await new Promise(r=>setTimeout(r))}
+    const R=[];
+    for(const q of C){let b=null;for(const o of[q,...q.alt]){const r=reconnait(redresse(g,W,H,o.q));if(!b||r.s>b.s)b=Object.assign(r,{cx:o.cx,cy:o.cy,aire:o.aire,ux:o.ux,uy:o.uy});if(r.s>.9)break}R.push(b);if(R.length%5==0)await new Promise(r=>setTimeout(r))}
+    let bons=R.filter(r=>r.s>=LIRE.seuil).sort((a,b)=>b.s-a.s);const vus=new Set();bons=bons.filter(r=>!vus.has(r.k)&&vus.add(r.k));
+    /* rangées, dans le sens des cartes */
+    if(bons.length){const o=bons.reduce((s,r)=>{const t=2*Math.atan2(r.uy,r.ux);return[s[0]+Math.cos(t),s[1]+Math.sin(t)]},[0,0]),t=Math.atan2(o[1],o[0])/2,u=Math.cos(t),v=Math.sin(t);
+      /* chaque carte suit son voisin de droite : la rangée peut être en angle sur la photo */
+      bons.forEach((r,i)=>{r.a=r.cx*u+r.cy*v;r.b=-r.cx*v+r.cy*u;r.g=i});
+      bons.forEach(r=>{const h=Math.sqrt(r.aire/1.84);let m=null,d=1e9;for(const n of bons){const x=n.a-r.a,y=n.b-r.b;if(x>.8*h&&x<4.2*h&&Math.abs(y)<.62*h&&x+2*Math.abs(y)<d){d=x+2*Math.abs(y);m=n}}if(m&&m.g!=r.g){const g=m.g;bons.forEach(n=>{if(n.g==g)n.g=r.g})}});
+      const M={};bons.forEach(r=>(M[r.g]=M[r.g]||[]).push(r.b));for(const g in M)M[g]=M[g].reduce((a,b)=>a+b)/M[g].length;bons.sort((a,b)=>M[a.g]-M[b.g]||a.a-b.a)}
+    return{mots:bons.map(r=>r.k),notes:bons.map(r=>r.s),doute:bons.filter(r=>r.ecart<LIRE.ecart).map(r=>r.k),brut:R,W,H};
+  }
+  return{lis,prepare,seuil:.62,ecart:.012};
+})();
+
+</script><script>
+/* toute la pile : un mot = sa place dans la liste. On ajoute à la fin, on ne change jamais l'ordre. */
+const PILE=["TUQUE","CABANE","BALAI","PATIN","COURANT","AIGUILLE","MOUCHE","ORIGNAL","SIROP","BARRAGE","TEMPÊTE","BOUCHON","CLOCHE","RONDELLE","ÉCHELLE","DÉPANNEUR","FACTEUR","MARS","VOLANT","TIMBRE","TOILE","NOYAU","CHANDELLE","GRÈVE","FIL","MOUFFETTE","PINCE","CROCODILE","FUSÉE","LIVRE","DISQUE","ROBINET","MOMIE","MOUTARDE","GÂTEAU","THÉ","MEXIQUE","GRENOUILLE","CAUCHEMAR","HIBOU","MARTEAU","SOFA","LICORNE","BOUGIE","VACANCES","NOËL","GLOBE","AIMANT","AMOUR","AFRIQUE","PIZZA","PARACHUTE","BONBON","NIVEAU","SOUS-SOL","CRAVATE","HÔPITAL","VERGLAS","TÉLÉPHONE","RUBAN","CLOWN","BISCUIT","MITAINE","ARC","PIED","MONSTRE","CRABE","PAILLE","FEUILLE","PLAGE","CANYON","DOMINO","TABLEAU","CHOCOLAT","CAMION","BOULANGER","ARGENT","ESSENCE","HOMARD","TRAÎNEAU","MÉDECIN","ARAIGNÉE","CINÉMA","ORDINATEUR","SURPRISE","BUT","PATATE","LAC","SCIE","VIRUS","MUSCLE","PISCINE","COQ","BULLE","CITROUILLE","CEINTURE","NEZ","GARE","VAMPIRE","LOUP","VERRE","MAGICIEN","ÉCHECS","ARBITRE","BOUTEILLE","CLAVIER","AVION","BALANÇOIRE","MOTONEIGE","TRACTEUR","PIRATE","SATELLITE","JAPON","RENARD","TIGRE","BATTERIE","CERVEAU","TÉLESCOPE","FLÈCHE","THÉÂTRE","TULIPE","TALON","FERME","POMPIER","ROI","DRAGON","CHEVAL","CERISE","VALISE","CANOT","PROFESSEUR","PILOTE","VÉLO","DANSE","TOILETTE","SALADE","PIEUVRE","ÉCLAIR","ÉGLISE","ÉGYPTE","TORNADE","MOUSTACHE","AMPOULE","ŒIL","SORCIÈRE","NEIGE","FRAISE","TROMPETTE","PIÈGE","GLAÇON","TRUITE","MINEUR","ANCRE","HORLOGE","SQUELETTE","FORÊT","GUITARE","CADEAU","PAPILLON","SOURIS","MOUSSE","ÉPONGE","HARPE","MELON","LUNE","OREILLER","REQUIN","CHEVALIER","DANSEUSE","CHEMINÉE","TRÈFLE","MONTAGNE","PYJAMA","ÎLE","BOUSSOLE","FENÊTRE","SIFFLET","VIN","VIOLON","NINJA","JARDIN","FROMAGE","DÉTECTIVE","TRIANGLE","COLLE","PYRAMIDE","LANTERNE","NUAGE","PERCEUSE","COLÈRE","CHAISE","FANTÔME","TOUPIE","POÊLE","DIAMANT","BALEINE","FOURCHETTE","FOULARD","RADIO","HOCKEY","RAME","BOUCHER","ESCARGOT","CHAMEAU","GLACE","LETTRE","JAMBON","ROBOT","NŒUD","PASSEPORT","MICRO","ŒUF","MARCHÉ","PORTE","FEU","FLEUVE","CHANCE","BOIS","DRAPEAU","SKI","BLAGUE","GIRAFE","DIABLE","PANIER","TOURTIÈRE","HALLOWEEN","FRIGO","LAPIN","HÔTEL","CASTOR","RÈGLE","CRAYON","DÉ","OMBRE","PIGEON","BÛCHERON","ORANGE","BRANCHE","ÉLÉPHANT","CROIX","LION","MASQUE","BALCON","BRUIT","CHÈVRE","DENT","SEL","SUCRE","MIEL","RIDEAU","AUTOROUTE","FLÛTE","PARAPLUIE","PNEU","PARIS","BARBE","BLEUET","SERPENT","TRAIN","BROUETTE","CLOU","BILLET","COUTEAU","COLLIER","RESSORT","CAMÉRA","TONNERRE","LAMPE","ESCALIER","CRÊPE","FOUR","CAROTTE","GOLF","OURS","COMÈTE","GROTTE","BISOU","BAIN","DENTISTE","STATUE","PHOQUE","ANANAS","TOMATE","VOLEUR","BEURRE","SAUMON","QUILLE","RAISIN","VOILIER","AUTOBUS","JUPE","SOLDAT","COURONNE","SOLEIL","TAPIS","PHARE","TROPHÉE","ÉTÉ","PUZZLE","TAMBOUR","KLAXON","PÂQUES","LAIT","CHUTE","MÉDAILLE","POMME","ÉCRAN","GÉANT","VOLCAN","MINUIT","PRISE","CŒUR","TORTUE","MOTEUR","RAQUETTE","MIROIR","LANGUE","TOIT","RECETTE","FOURMI","REINE","TABLE","ÉRABLE","SILENCE","GENOU","TENTE","BUREAU","ANTENNE","PELLE","JOURNAL","STADE","ALLUMETTE","ÉCUREUIL","KANGOUROU","SOULIER","ZOMBIE","ESPION","SECRET","HIVER","CIBLE","POLICE","BOUCLIER","TROU","GARDIEN","RÉVEIL","CHEVEU","CORDE","LUTIN","CAPITAINE","MANÈGE","ARÉNA","CHEVREUIL","CAFÉ","TRÉSOR","BIÈRE","TUYAU","TAXI","POUCE","MARIAGE","OS","GARAGE","LUNETTES","FERMIER","ANGE","SOUPE","BOXE","PEUR","MOULIN","ABEILLE","PRISON","ROSE","MÉTRO","TARTE","POUPÉE","ÉPÉE","IGLOO","RACINE","POUTINE","DINOSAURE","ZOO","MUR","CASINO","DÉSERT","PEINTRE","PLANÈTE","ÉCHO","BROSSE","GLACIER","CIRQUE","VACHE","CITRON","MOUTON","TUNNEL","PIANO","CHALET","PERROQUET","SINGE","PONT","PLONGEON","BANANE","CISEAUX","PLUIE","TOURNEVIS","COCHON","PERRUQUE"], BASE=[...Array(25).keys()];
+const Q=new URLSearchParams(location.search);
+const K='motscouverts-1', app=document.getElementById('app'), dlg=document.getElementById('dlg'), cam=document.getElementById('cam');
+const bonJeu=j=>Array.isArray(j)&&j.length==25&&new Set(j).size==25&&j.every(i=>Number.isInteger(i)&&i>=0&&i<PILE.length);
+/* j : les 25 mots sur la table, null = les 25 premiers */
+const range=j=>{const t=[...j].sort((a,b)=>a-b);return t.every((v,i)=>v==i)?null:t};
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const code=j=>{const b=j.map(i=>i.toString(2).padStart(10,'0')).join('')+'00';return b.match(/.{6}/g).map(x=>B64[parseInt(x,2)]).join('')};
+const decode=t=>{const b=[...t].map(c=>Math.max(0,B64.indexOf(c)).toString(2).padStart(6,'0')).join(''),j=(b.match(/.{10}/g)||[]).slice(0,25).map(x=>parseInt(x,2));return t.length==42&&bonJeu(j)?range(j):undefined};
+const neuf=(partie,j,vu=[])=>({partie,j,eq:null,ok:[],vu});
+let S=neuf(1,null), avant=null, V=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-const lien=+Q.get('partie');
-if(lien>=1&&lien<=999&&!Q.get('eq')){if(lien!=S.partie)S={partie:lien,eq:null,ok:[],vu:S.vu};history.replaceState(null,'','?p='+p)}
-if(Q.get('eq'))S={partie:+Q.get('partie')||1,eq:Q.get('eq')=='non'?null:Q.get('eq'),ok:(Q.get('ok')||'').split(',').filter(Boolean)};
+S.vu=Array.isArray(S.vu)?S.vu:[];S.j=bonJeu(S.j)?range(S.j):null;
+const memes=(a,b)=>String(a)==String(b), lien=+Q.get('partie'), lj=Q.get('m')?decode(Q.get('m')):null;
+if(lien>=1&&lien<=999&&lj!==undefined&&!Q.get('eq')){if(lien!=S.partie||!memes(lj,S.j))S=neuf(lien,lj,memes(lj,S.j)?S.vu:[]);history.replaceState(null,'','?p=1')}
+if(Q.get('eq'))S=Object.assign(neuf(+Q.get('partie')||1,lj||null),{eq:Q.get('eq')=='non'?null:Q.get('eq'),ok:(Q.get('ok')||'').split(',').filter(Boolean)});
 if(!['plein','vide'].includes(S.eq))S.eq=null;
-S.vu=Array.isArray(S.vu)?S.vu:[];
 const garde=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-/* même paquet + même partie = même tirage sur les deux téléphones, sans réseau */
+/* mêmes 25 mots + même partie = même tirage sur les deux téléphones, sans réseau */
 function tirage(partie){
-  let a=(p*2654435761^partie*1597334677)>>>0;
+  let h=1;if(S.j){h=2166136261;for(const i of S.j)h=Math.imul(h^i,16777619)>>>0}let a=(Math.imul(h,2654435761)^Math.imul(partie,1597334677))>>>0;
   const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   for(let i=0;i<5;i++)r();
-  const m=MOTS.slice();for(let i=24;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}
+  const m=(S.j||BASE).map(i=>PILE[i]);for(let i=24;i>0;i--){const j=Math.floor(r()*(i+1));[m[i],m[j]]=[m[j],m[i]]}
   const un=r()<.5?'plein':'vide', deux=un=='plein'?'vide':'plein', A='ACDEFHJKLMNPRTUVWXY', D='34679';
   const fr=x=>x.sort((x,y)=>x.localeCompare(y,'fr'));
   return{un,[un]:fr(m.slice(0,9)),[deux]:fr(m.slice(9,17)),neutre:fr(m.slice(17,24)),trop:m[24],signe:A[r()*19|0]+D[r()*5|0]+A[r()*19|0]};
 }
 const ico='<svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 5h4.5c6 0 7 12 13.500 12H23M1 17h4.500c2.300 0 3.900-1.700 5.200-3.700M14.300 8.200C15.400 6.400 16.900 5 19 5h4M19.800 1.200 23.800 5l-4 3.800M19.800 13.200l4 3.800-4 3.800" fill="none" stroke="currentColor" stroke-width="2.600"/></svg>';
-/* code QR (version 4, niveau L), fait dans le cell, sans réseau */
+/* code QR (version 4 ou 5, niveau L), fait dans le cell, sans réseau */
 function qr(txt){
-  const N=33,D=80,E=20,b=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)b.push(v>>i&1)},t=[...new TextEncoder().encode(txt)];
+  const g5=new TextEncoder().encode(txt).length>78,N=g5?37:33,D=g5?108:80,E=g5?26:20,b=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)b.push(v>>i&1)},t=[...new TextEncoder().encode(txt)];
   put(4,4);put(t.length,8);t.forEach(c=>put(c,8));put(0,Math.min(4,D*8-b.length));while(b.length%8)b.push(0);
   const d=[];for(let i=0;i<b.length;i+=8)d.push(parseInt(b.slice(i,i+8).join(''),2));for(let i=0;d.length<D;i++)d.push(i%2?17:236);
   const x=[],l=[];for(let i=0,v=1;i<255;i++){x[i]=v;l[v]=i;v=v<<1^(v>127?285:0)}
@@ -101,21 +238,23 @@ function qr(txt){
   const w=[...d,...r.slice(D)],m=[...Array(N)].map(()=>Array(N).fill(null)),s=(y,z,v)=>{if(y>=0&&z>=0&&y<N&&z<N)m[y][z]=v};
   for(const[y,z]of[[0,0],[0,N-7],[N-7,0]])for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){const k=Math.max(Math.abs(i-3),Math.abs(j-3));s(y+i,z+j,k!=2&&k<4?1:0)}
   for(let i=8;i<N-8;i++)m[6][i]=m[i][6]=i%2?0:1;
-  for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)m[26+i][26+j]=Math.max(Math.abs(i),Math.abs(j))==1?0:1;
+  for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)m[N-7+i][N-7+j]=Math.max(Math.abs(i),Math.abs(j))==1?0:1;
   let f=8;let e=f<<10;for(let i=14;i>=10;i--)if(e>>i&1)e^=1335<<i-10;f=(f<<10|e)^21522;
   for(let i=0;i<15;i++){const v=f>>i&1;i<6?m[i][8]=v:i<8?m[i+1][8]=v:m[N-15+i][8]=v;i<8?m[8][N-1-i]=v:i<9?m[8][7]=v:m[8][14-i]=v}m[N-8][8]=1;
-  let k=0,up=true;for(let c=N-1;c>0;c-=2){if(c==6)c--;for(let i=0;i<N;i++){const y=up?N-1-i:i;for(const z of[c,c-1])if(m[y][z]===null){const v=k<800?w[k>>3]>>7-(k&7)&1:0;k++;m[y][z]=v^((y+z)%2?0:1)}}up=!up}
+  let k=0,up=true;for(let c=N-1;c>0;c-=2){if(c==6)c--;for(let i=0;i<N;i++){const y=up?N-1-i:i;for(const z of[c,c-1])if(m[y][z]===null){const v=k<w.length*8?w[k>>3]>>7-(k&7)&1:0;k++;m[y][z]=v^((y+z)%2?0:1)}}up=!up}
   let o='';m.forEach((q,y)=>q.forEach((v,z)=>{if(v)o+=`M${z} ${y}h1v1h-1z`}));return`<path d="${o}" fill="#000" shape-rendering="crispEdges"/>`;
 }
 const X='<svg width="34" height="34" viewBox="-5.2 -5.2 10.4 10.4" aria-hidden="true"><path fill="currentColor" d="M-5.000 -3.091L-3.091 -5.000L0.000 -1.909L3.091 -5.000L5.000 -3.091L1.909 0.000L5.000 3.091L3.091 5.000L0.000 1.909L-3.091 5.000L-5.000 3.091L-1.909 0.000Z"/></svg>';
-const tete=T=>`<header><button data-saut>Paquet ${N}, <u>partie ${S.partie}</u></button><span class="sig">Signe<b>${T.signe}</b></span></header>`;
+const tete=T=>`<header><button data-saut><u>Partie ${S.partie}</u></button><span class="sig">Signe<b>${T.signe}</b></span></header>`;
 const M=(c,d)=>`<svg class="${c}" viewBox="0 0 84 46" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 const motif={plein:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM80.8 14.43L72.94 3.2L77.82 3.2L80.8 7.45zM80.8 29.42L62.44 3.2L67.32 3.2L80.8 22.45zM80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.4 42.42L51.94 3.2L56.82 3.2L80.8 37.44zM69.17 42.8L41.44 3.2L46.33 3.2L74.05 42.8zM58.67 42.8L30.94 3.2L35.83 3.2L63.55 42.8zM48.17 42.8L20.45 3.2L25.33 3.2L53.06 42.8zM37.67 42.8L9.95 3.2L14.83 3.2L42.56 42.8zM27.18 42.8L3.2 8.56L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.6 3.58L32.06 42.8zM16.68 42.8L3.2 23.55L3.2 16.58L21.56 42.8zM6.18 42.8L3.2 38.55L3.2 31.57L11.06 42.8z'),vide:M('motif','M5.06 0.07L4.15 0.29L3.28 0.65L2.47 1.15L1.76 1.76L1.15 2.47L0.65 3.28L0.29 4.15L0.07 5.06L0 6L0 40L0.07 40.94L0.29 41.85L0.65 42.72L1.15 43.53L1.76 44.24L2.47 44.85L3.28 45.35L4.15 45.71L5.06 45.93L6 46L78 46L78.94 45.93L79.85 45.71L80.72 45.35L81.53 44.85L82.24 44.24L82.85 43.53L83.35 42.72L83.71 41.85L83.93 40.94L84 40L84 6L83.93 5.06L83.71 4.15L83.35 3.28L82.85 2.47L82.24 1.76L81.53 1.15L80.72 0.65L79.85 0.29L78.94 0.07L78 0L6 0zM78.87 3.34L79.27 3.51L79.65 3.73L79.98 4.02L80.27 4.35L80.49 4.73L80.66 5.13L80.77 5.56L80.8 6L80.8 40L80.77 40.44L80.66 40.87L80.49 41.27L80.27 41.65L79.98 41.98L79.65 42.27L79.27 42.49L78.87 42.66L78.44 42.77L78 42.8L76.27 42.8L76.27 3.2L78 3.2L78.44 3.23zM67.13 42.8L67.13 3.2L71.67 3.2L71.67 42.8zM58 42.8L58 3.2L62.53 3.2L62.53 42.8zM48.87 42.8L48.87 3.2L53.4 3.2L53.4 42.8zM39.73 42.8L39.73 3.2L44.27 3.2L44.27 42.8zM30.6 42.8L30.6 3.2L35.13 3.2L35.13 42.8zM21.47 42.8L21.47 3.2L26 3.2L26 42.8zM12.33 42.8L12.33 3.2L16.87 3.2L16.87 42.8zM6 42.8L5.56 42.77L5.13 42.66L4.73 42.49L4.35 42.27L4.02 41.98L3.73 41.65L3.51 41.27L3.34 40.87L3.23 40.44L3.2 40L3.2 6L3.23 5.56L3.34 5.13L3.51 4.73L3.73 4.35L4.02 4.02L4.35 3.73L4.73 3.51L5.13 3.34L5.56 3.23L6 3.2L7.73 3.2L7.73 42.8z')}, mini={plein:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM78 36.06L56.95 6L67.33 6L78 21.24zM59.4 40L35.59 6L45.97 6L69.77 40zM38.03 40L14.23 6L24.6 6L48.41 40zM16.67 40L6 24.76L6 9.94L27.05 40z'),vide:M('mini','M7.59 0.11L6.22 0.44L4.91 0.98L3.71 1.72L2.64 2.64L1.72 3.71L0.98 4.91L0.44 6.22L0.11 7.59L0 9L0 37L0.11 38.41L0.44 39.78L0.98 41.09L1.72 42.29L2.64 43.36L3.71 44.28L4.91 45.02L6.22 45.56L7.59 45.89L9 46L75 46L76.41 45.89L77.78 45.56L79.09 45.02L80.29 44.28L81.36 43.36L82.28 42.29L83.02 41.09L83.56 39.78L83.89 38.41L84 37L84 9L83.89 7.59L83.56 6.22L83.02 4.91L82.28 3.71L81.36 2.64L80.29 1.72L79.09 0.98L77.78 0.44L76.41 0.11L75 0L9 0zM75.93 6.15L76.36 6.33L76.76 6.57L77.12 6.88L77.43 7.24L77.67 7.64L77.85 8.07L77.96 8.53L78 9L78 37L77.96 37.47L77.85 37.93L77.67 38.36L77.43 38.76L77.12 39.12L76.76 39.43L76.36 39.67L75.93 39.85L75.47 39.96L75 40L70.8 40L70.8 6L75 6L75.47 6.04zM54.6 40L54.6 6L61.8 6L61.8 40zM38.4 40L38.4 6L45.6 6L45.6 40zM22.2 40L22.2 6L29.4 6L29.4 40zM9 40L8.53 39.96L8.07 39.85L7.64 39.67L7.24 39.43L6.88 39.12L6.57 38.76L6.33 38.36L6.15 37.93L6.04 37.47L6 37L6 9L6.04 8.53L6.15 8.07L6.33 7.64L6.57 7.24L6.88 6.88L7.24 6.57L7.64 6.33L8.07 6.15L8.53 6.04L9 6L13.2 6L13.2 40z')};
 const c={plein:'e1',vide:'e2'};
 const nom={plein:'Équipe 1',vide:'Équipe 2'};
 const compte=n=>n?'il en reste '+n:'c’est gagné';
 const li=m=>`<li><button class="big${S.ok.includes(m)?' ok':''}" data-mot="${m}" aria-pressed="${S.ok.includes(m)}"><span>${m}</span></button></li>`;
+const pico='<svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.500 1h9l1.800 3H23c1.700 0 3 1.300 3 3v11c0 1.700-1.300 3-3 3H3c-1.700 0-3-1.300-3-3V7c0-1.700 1.300-3 3-3h3.700zM13 6.700a5.400 5.400 0 1 0 0 10.800 5.400 5.400 0 0 0 0-10.800zm0 2.700a2.700 2.700 0 1 1 0 5.400 2.700 2.700 0 0 1 0-5.400z"/></svg>';
 function dessine(){
+  if(V)return verif();
   const T=tirage(S.partie);
   if(!S.eq){
     const t=e=>T.un==e?'9 mots, tu commences':'8 mots';
@@ -123,8 +262,9 @@ function dessine(){
       <button class="slab r e1" data-eq="plein"><small>${t('plein')}</small>${motif.plein}<span class="big">Équipe 1</span></button>
       <button class="slab b e2" data-eq="vide"><small>${t('vide')}</small>${motif.vide}<span class="big">Équipe 2</span></button>
       <button class="mele big" data-mele>${ico}Mélanger les mots</button>
+      <button class="mele big photo" data-photo>${pico}Photo de la table</button>
       <button class="aide" data-saut>Deux cells? <u>Montrer le code</u></button>
-      ${avant&&avant.partie!=S.partie?`<button class="retour" data-recule>Revenir à la partie ${avant.partie}</button>`:''}</div>`;
+      ${avant&&(avant.partie!=S.partie||!memes(avant.j,S.j))?`<button class="retour" data-recule>Revenir à la partie ${avant.partie}</button>`:''}</div>`;
   }else{
     const moi=S.eq,eux=moi=='plein'?'vide':'plein',reste=T[moi].filter(m=>!S.ok.includes(m)).length;
     app.className=moi;app.innerHTML=tete(T)+`
@@ -136,25 +276,60 @@ function dessine(){
       <nav><button class="flip ${c[eux]}" data-flip>${mini[eux]}<span><small>Changer pour</small><span class="big">${nom[eux]}</span></span></button><button data-mele>${ico}Mélanger</button></nav>`;
   }
 }
-function va(n){if(n==S.partie)return;avant=S;S={partie:n,eq:null,ok:[],vu:[...S.vu.filter(x=>x!=S.partie),S.partie].slice(-600)}}
+function va(n){if(n==S.partie)return;avant=S;S=neuf(n,S.j,[...S.vu.filter(x=>x!=S.partie),S.partie].slice(-600))}
 /* au hasard, jamais une partie déjà jouée sur ce cell */
 function hasard(){let n;do n=1+Math.floor(Math.random()*999);while(n==S.partie||S.vu.includes(n));return n}
 const el=s=>dlg.querySelector(s);
 function feuille(titre,txt,oui,f,non,g){
-  el('.qr').toggleAttribute('hidden',true);el('input').hidden=true;el('h2').textContent=titre;el('p').textContent=txt;
-  const o=el('.oui'),n=el('.non');o.textContent=oui;o.disabled=false;n.hidden=!non;n.textContent=non||'';o.onclick=f;n.onclick=g||(()=>dlg.close());if(!dlg.open)dlg.showModal();
+  el('.qr').toggleAttribute('hidden',true);el('input').hidden=true;el('.props').hidden=true;dlg.className='';el('h2').textContent=titre;el('p').textContent=txt;
+  const o=el('.oui'),n=el('.non');o.textContent=oui;o.disabled=o.hidden=false;n.hidden=!non;n.textContent=non||'';o.onclick=f;n.onclick=g||(()=>dlg.close());if(!dlg.open)dlg.showModal();
 }
 const demande=(t,x,oui,f)=>feuille(t,x,oui,()=>{dlg.close();f();garde();dessine();scrollTo(0,0)},'Annuler');
 function partage(){
-  feuille('Partie '+S.partie,'L’autre chef scanne ce code avec son cell pour avoir le même mélange.','C’est bon',()=>dlg.close(),'Entrer un numéro de partie',numero);
-  const q=el('.qr');q.setAttribute('viewBox','0 0 33 33');q.innerHTML=qr(location.origin+location.pathname+'?p='+p+'&partie='+S.partie);q.removeAttribute('hidden');
+  feuille('Partie '+S.partie,'L’autre chef scanne ce code avec son cell pour avoir les mêmes mots.','C’est bon',()=>dlg.close(),S.j?'':'Entrer un numéro de partie',numero);
+  const q=el('.qr');const u=location.origin+location.pathname+(S.j?'?m='+code(S.j):'?p=1')+'&partie='+S.partie,n=u.length>78?37:33;q.setAttribute('viewBox',`0 0 ${n} ${n}`);q.innerHTML=qr(u);q.removeAttribute('hidden');
 }
 function numero(){
   const i=el('input'),ok=()=>+i.value>=1&&+i.value<=999;
   feuille('Quel numéro?','Le numéro de partie est en haut de l’écran de l’autre chef.','Aller à cette partie',()=>{if(!ok())return;const n=+i.value;dlg.close();va(n);garde();dessine();scrollTo(0,0)},'Annuler');
-  i.hidden=false;i.value='';const o=el('.oui'),v=()=>{i.value=i.value.replace(/\D/g,'');o.disabled=!ok()};i.oninput=v;i.onkeydown=e=>{if(e.key=='Enter')o.click()};v();i.focus();
+  dlg.className='haut';i.inputMode='numeric';i.maxLength=3;i.setAttribute('aria-label','Numéro de la partie');i.hidden=false;i.value='';const o=el('.oui'),v=()=>{i.value=i.value.replace(/\D/g,'');o.disabled=!ok()};i.oninput=v;i.onkeydown=e=>{if(e.key=='Enter')o.click()};v();i.focus();
 }
 function melange(){if(dlg.open)dlg.close();va(hasard());garde();dessine();scrollTo(0,0)}
+/* --- la photo : lue ici, dans le cell, jamais envoyée --- */
+const plat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Œœ]/g,'OE').toUpperCase().replace(/[^A-Z]/g,'');
+cam.addEventListener('change',()=>{const f=cam.files[0];cam.value='';if(f)photo(f)});
+async function photo(f){
+  const plus=V&&V.ids.length<25?V:null, u=URL.createObjectURL(f), i=new Image();
+  app.className='';app.innerHTML='<div class="lit"><canvas></canvas><div class="big">Je lis les cartes</div><p>La photo reste dans ton cell.</p></div>';scrollTo(0,0);
+  let r={mots:[],doute:[]};
+  try{
+    i.src=u;await i.decode();const c=app.querySelector('canvas'),k=800/Math.max(i.naturalWidth,i.naturalHeight);c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+    await new Promise(z=>setTimeout(z,60));r=await LIRE.lis(i,PILE,i.naturalWidth,i.naturalHeight);
+  }catch(e){}
+  URL.revokeObjectURL(u);
+  V=plus?{ids:[...plus.ids,...r.mots.filter(m=>!plus.ids.includes(m))],doute:[...plus.doute,...r.doute]}:{ids:r.mots,doute:r.doute};verif();scrollTo(0,0);
+}
+function verif(){
+  const n=V.ids.length, d=25-n, s=x=>x>1?'s':'';
+  const t=n?n+' mot'+s(n):'Aucune carte lue', x=!n?'Tiens ton cell au-dessus de la table, avec toutes les cartes dans la photo.':d>0?`Il en manque ${d}. Touche un + pour l’écrire, ou ajoute une photo.`:d<0?`Il y en a ${-d} de trop. Touche une carte pour l’enlever.`:V.doute.some(m=>V.ids.includes(m))?'Vérifie les cartes en rouge. Touche une carte pour la corriger.':'Touche une carte si elle est mal lue.';
+  app.className='';app.innerHTML=`<div class="verif"><h1 class="big">${t}</h1><p>${x}</p><div class="table">${V.ids.map(m=>`<button class="big${V.doute.includes(m)?' doute':''}" data-carte="${m}"><span>${PILE[m]}</span></button>`).join('')}${Array(Math.max(0,d)).fill('<button class="vide" data-carte="-1" aria-label="Ajouter un mot">+</button>').join('')}</div>
+    <button class="mele big" data-donne ${d?'disabled':''}>Former les équipes</button><div class="autre"><button data-photo>${n&&d>0?'Ajouter une photo':'Reprendre la photo'}</button><button data-annule>Annuler</button></div></div>`;
+  app.querySelectorAll('.table span').forEach(e=>{const w=e.parentNode.clientWidth-7;e.parentNode.style.fontSize=Math.min(25,20*w/e.offsetWidth)+'px'});
+}
+function carte(m){
+  const i=el('input'),z=el('.props'),a=m<0;
+  const pose=k=>{dlg.close();V.doute=V.doute.filter(x=>x!=m);if(a)V.ids.push(k);else V.ids.splice(V.ids.indexOf(m),1,k);verif()};
+  feuille(a?'Quel mot?':PILE[m],a?'Écris les premières lettres.':'Écris le bon mot, ou enlève la carte.','Enlever la carte',()=>{dlg.close();V.ids=V.ids.filter(x=>x!=m);V.doute=V.doute.filter(x=>x!=m);verif()},'Annuler');
+  el('.oui').hidden=a;dlg.className='haut lettres';i.inputMode='text';i.maxLength=20;i.setAttribute('aria-label','Mot sur la carte');i.hidden=z.hidden=false;i.value='';
+  let l=[];const v=()=>{const t=plat(i.value);l=[];if(t){const p=PILE.map((w,k)=>[plat(w),k]).filter(([,k])=>!V.ids.includes(k));l=[...p.filter(([w])=>w.startsWith(t)),...p.filter(([w])=>!w.startsWith(t)&&w.includes(t))].slice(0,4).map(x=>x[1])}
+    z.innerHTML=l.map(k=>`<button data-k="${k}">${PILE[k]}</button>`).join('')||(t?'<p>Ce mot n’est pas dans le jeu.</p>':'')};
+  i.oninput=v;i.onkeydown=e=>{if(e.key=='Enter'&&l.length)pose(l[0])};z.onclick=e=>{const b=e.target.closest('button');if(b)pose(+b.dataset.k)};v();if(a)i.focus();
+}
+function donne(){
+  const j=range(V.ids),a=S;V=null;
+  if(memes(j,S.j))va(hasard());else{avant=a;S=neuf(1,j);S.partie=hasard()}
+  garde();dessine();scrollTo(0,0);
+}
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.eq){S.eq=d.eq;avant=null;garde();dessine();scrollTo(0,0)}
@@ -165,6 +340,10 @@ app.addEventListener('click',e=>{
   else if('flip' in d){S.eq=S.eq=='plein'?'vide':'plein';garde();dessine()}
   else if('mele' in d){if(S.eq)feuille('On mélange?','Mêmes cartes, nouveaux mots pour chaque équipe. La partie en cours s’arrête.','Mélanger',melange,'Annuler');else melange()}
   else if('saut' in d)partage();
+  else if('photo' in d)cam.click();
+  else if('carte' in d)carte(+d.carte);
+  else if('donne' in d)donne();
+  else if('annule' in d){V=null;dessine()}
 });
 dessine();
 if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});

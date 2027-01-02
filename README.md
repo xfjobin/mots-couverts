@@ -1,7 +1,7 @@
 # Mots couverts
 
-La page des chefs pour un jeu de mots en équipe. Chaque paquet de 25 cartes a son code QR, qui ouvre cette page avec `?p=` et le numéro du paquet.
+La page des chefs pour un jeu de mots en équipe. On met 25 cartes sur la table, on les prend en photo, et la page donne les mots aux deux équipes.
 
-Le partage des mots vient seulement du numéro du paquet et du numéro de la partie. Pas de compte, pas de serveur, pas de suivi : rien n'est envoyé nulle part.
+La photo est lue dans le cell et n'en sort jamais. Le partage des mots vient seulement des 25 mots et du numéro de la partie. Pas de compte, pas de serveur, pas de suivi : rien n'est envoyé nulle part.
 
 Polices : Big Shoulders Display et Archivo (SIL Open Font License).
